@@ -57,13 +57,13 @@ async function getOcrWorker(){
   if(ocrWorker)return ocrWorker;
   if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=resolve;s.onerror=()=>reject(new Error('OCR 主程式下載失敗。請確認網路可連線至 cdn.jsdelivr.net，或改用 HTTPS 網址開啟本工具。'));document.head.appendChild(s);setTimeout(()=>reject(new Error('等待 OCR 主程式逾時。請重新整理頁面或檢查網路。')),25000)});}
   if(!window.Tesseract)throw new Error('OCR 主程式未能啟動。');
-  ocrWorker=await Tesseract.createWorker('chi_tra+eng',1,{logger:ocrProgress,workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.0',langPath:'https://tessdata.projectnaptha.com/4.0.0',workerBlobURL:false});
+  ocrWorker=await Tesseract.createWorker('chi_tra+eng',1,{logger:ocrProgress,workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.0',langPath:'https://tessdata.projectnaptha.com/4.0.0'});
   return ocrWorker;
 }
 $('runOcr').onclick=async()=>{
  const f=$('photoInput').files[0];if(!f){alert('請先上傳請領單照片。');return}if(ocrBusy)return;ocrBusy=true;$('runOcr').disabled=true;$('runOcr').textContent='辨識中…';$('ocrStatus').textContent='準備 OCR 引擎…';$('ocrStatus').className='status';$('ocrOutput').classList.remove('hidden');$('ocrOutput').textContent='正在載入繁體中文與英文辨識資源，首次使用可能需要較長時間…';$('ocrWarning').classList.remove('hidden');
  try{const worker=await getOcrWorker();$('ocrStatus').textContent='正在辨識照片…';const result=await worker.recognize(f);$('ocrOutput').textContent=result.data.text||'未辨識到文字';$('ocrStatus').textContent='文字辨識完成：請人工核對欄位';$('ocrStatus').className='status ok';}
- catch(err){$('ocrStatus').textContent='辨識未完成';$('ocrStatus').className='status bad';$('ocrOutput').textContent=(err&&err.message?err.message:String(err))+'\n\n建議：請使用 Safari 開啟已部署在 HTTPS 的網頁，不要直接從 iPhone「檔案」開啟 HTML。若仍失敗，請截圖此錯誤訊息。';if(ocrWorker){try{await ocrWorker.terminate()}catch(e){}ocrWorker=null;}}
+ catch(err){$('ocrStatus').textContent='辨識未完成';$('ocrStatus').className='status bad';let detail='未知錯誤';try{detail=(err&&err.message)?err.message:(typeof err==='string'?err:JSON.stringify(err));}catch(e){detail=String(err);}if(!detail||detail==='{}'||detail==='undefined')detail=String(err);$('ocrOutput').textContent='錯誤詳情：'+detail+'\n\n請確認網路可連線至 jsDelivr 與 tessdata.projectnaptha.com，並使用 Safari 開啟 HTTPS 網址。若仍失敗，請截圖這段錯誤詳情。';if(ocrWorker){try{await ocrWorker.terminate()}catch(e){}ocrWorker=null;}}
  finally{ocrBusy=false;$('runOcr').disabled=false;$('runOcr').textContent='開始 OCR 辨識';}
 };
 renderEditor();

@@ -1,70 +1,126 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#315b46"><title>墨綠完美版助手 1.0</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<title>墨綠完美版助手 2.0</title>
 <style>
-:root{--forest:#315b46;--forest2:#426b4d;--mint:#d9f1e4;--pale:#e6f0e5;--line:#a0b5a8;--ink:#171a18;--muted:#68716b;--bg:#f5f7f5;--white:#fff;--warn:#9b6b16;--red:#a33d3d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:var(--forest);color:white;padding:20px 16px 18px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}header h1{font-size:21px;margin:0 0 4px}header p{font-size:12px;margin:0;color:#dce9df;letter-spacing:.08em}.wrap{max-width:1050px;margin:auto;padding:16px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:14px;box-shadow:0 2px 8px #173c2610}.section-title{font-size:16px;font-weight:750;margin:0 0 12px;color:var(--forest)}.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mode{border:1px solid var(--line);border-radius:12px;padding:12px;background:#f8fbf8;text-align:left;color:var(--forest);font-weight:750;cursor:pointer}.mode small{display:block;font-weight:400;color:var(--muted);margin-top:4px}.mode.active{background:var(--pale);border:2px solid var(--forest)}button,.file-label{border:0;border-radius:10px;padding:11px 14px;background:var(--forest);color:white;font-weight:700;font-size:14px;cursor:pointer}.secondary{background:#edf3ee;color:var(--forest);border:1px solid var(--line)}.danger{background:#f8eaea;color:var(--red);border:1px solid #e2baba}.toolbar{display:flex;flex-wrap:wrap;gap:8px}.upload{display:flex;align-items:center;justify-content:center;gap:10px;border:2px dashed var(--line);border-radius:13px;padding:18px;background:#f9fcf9;color:var(--forest);font-weight:700;cursor:pointer}.upload input{display:none}.photo{display:none;max-width:100%;max-height:360px;object-fit:contain;border-radius:10px;margin-top:12px;background:#eee}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:9px 0 0}.status{font-size:12px;padding:6px 9px;border-radius:20px;background:#f4edda;color:#7d5a17;display:inline-block}.status.ok{background:#e4f2e8;color:#315b46}.status.bad{background:#f8eaea;color:#a33d3d}.field-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.field label{font-size:11px;color:var(--muted);display:block;margin-bottom:4px}.field input{width:100%;padding:9px;border:1px solid #cbd6ce;border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}.field.wide{grid-column:span 2}.item-edit{border:1px solid #d5dfd7;border-radius:12px;padding:12px;margin:10px 0;background:#fcfdfc}.item-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.item-head strong{color:var(--forest)}.item-actions{display:flex;gap:6px}.item-actions button{padding:6px 9px;font-size:12px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.med-card{border:1px solid var(--line);border-radius:15px;padding:12px;background:#fff;min-width:0;break-inside:avoid}.code-pill{display:inline-flex;align-items:center;background:var(--mint);color:#168443;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;white-space:nowrap}.drug-name{font-size:20px;font-weight:800;line-height:1.25;margin:9px 0 10px;overflow-wrap:anywhere}.qtybox{background:var(--pale);border-radius:11px;padding:11px}.qtylabel{font-size:12px;color:var(--forest2);font-weight:700}.qty{font-size:32px;line-height:1.18;font-weight:850;color:var(--forest);margin:5px 0}.particles{font-size:14px;color:var(--forest2);font-weight:650}.pills{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:9px;min-width:0}.dark-pill{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;flex:0 1 auto;min-width:0;background:var(--forest);color:white;border-radius:999px;padding:3px 7px;font-size:10px;line-height:1.25;font-weight:650}.meta{font-size:12px;color:#68716b;margin-top:8px;line-height:1.55;overflow-wrap:anywhere}.loose{border-color:#d69a9a}.loose .qtybox{background:#f9e8e8}.loose .qty,.loose .qtylabel,.loose .particles{color:var(--red)}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.notice{padding:10px;border-radius:9px;background:#fff7e7;color:#795817;font-size:12px;line-height:1.5}.hidden{display:none!important}footer{font-size:11px;color:var(--muted);text-align:center;padding:10px 0 28px}.ocrtext{white-space:pre-wrap;background:#f4f6f4;border-radius:9px;padding:10px;font-size:12px;max-height:180px;overflow:auto}
-@media(max-width:560px){.wrap{padding:11px}.panel{padding:12px}.cards{gap:8px}.med-card{padding:9px;border-radius:13px}.drug-name{font-size:18px}.qty{font-size:29px}.dark-pill{font-size:9px;padding:3px 5px}.code-pill{font-size:10px;padding:3px 8px}.field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.field.wide{grid-column:span 2}}
-@media print{body{background:white}header,.no-print,.panel:not(.preview-panel),footer{display:none!important}.wrap{max-width:none;padding:0}.preview-panel{border:0;padding:0;box-shadow:none}.cards{gap:8px}.med-card{break-inside:avoid;page-break-inside:avoid}.drug-name{font-size:17px}.qty{font-size:27px}}
-</style></head>
+:root{--forest:#173f35;--forest2:#245747;--mint:#e8f2eb;--mint2:#d6e8dc;--ink:#202824;--muted:#748078;--paper:#f5f7f4;--line:#dce5de;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{background:var(--forest);color:#fff;padding:20px max(18px,calc((100% - 1100px)/2));}
+header h1{font-size:20px;margin:0 0 4px;letter-spacing:.04em}header p{margin:0;color:#d5e5dc;font-size:13px}
+main{max-width:1100px;margin:22px auto;padding:0 16px 60px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px;box-shadow:0 3px 14px #183c2c08}
+.panel h2{font-size:16px;margin:0 0 10px}.hint{font-size:12px;color:var(--muted);line-height:1.6}
+textarea{width:100%;min-height:190px;resize:vertical;border:1px solid #cbd8ce;border-radius:10px;padding:12px;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#24352c;background:#fbfdfb}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+button{border:0;border-radius:9px;padding:10px 15px;font-weight:650;cursor:pointer;font-size:14px}
+.primary{background:var(--forest);color:#fff}.secondary{background:var(--mint);color:var(--forest)}.ghost{background:#f1f3f1;color:#435149}
+button:disabled{opacity:.35;cursor:not-allowed}
+.status{font-size:13px;margin-top:10px;white-space:pre-wrap}.status.error{color:var(--red)}.status.ok{color:var(--forest)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 12px}
+.toolbar h2{margin:0;font-size:18px}.count{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:13px}
+.drug-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;text-align:left;box-shadow:0 2px 9px #183c2c08;transition:.15s;min-width:0}
+.drug-card.active{outline:2px solid var(--forest);background:#f5faf6}
+.topline,.bottomline{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{display:inline-block;background:var(--mint);color:var(--forest);border-radius:6px;padding:4px 8px;font-size:11px;font-weight:750;white-space:nowrap}
+.drug-name{font-size:16px;font-weight:800;margin:11px 0 9px;line-height:1.35;overflow-wrap:anywhere}
+.metrics{display:flex;align-items:center;gap:10px;margin-bottom:10px}.qty{font-size:29px;font-weight:850;line-height:1;color:var(--forest);font-variant-numeric:tabular-nums}.qty small{font-size:12px;font-weight:600;color:var(--muted)}
+.particle{background:var(--mint);color:var(--forest);padding:7px 9px;border-radius:8px;font-size:12px;font-weight:700}
+.bottomline{margin-top:9px}.darkpill{background:var(--forest);color:#fff;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:700;max-width:49%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{font-size:11px;color:var(--muted);margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+.zero{color:var(--red)!important}.zero-tag{color:#fff;background:var(--red);border-radius:6px;padding:4px 7px;font-size:11px;font-weight:750}
+.empty{padding:34px;text-align:center;color:var(--muted);border:1px dashed #cbd8ce;border-radius:14px}
+footer{font-size:11px;color:var(--muted);line-height:1.6;margin-top:25px}
+.modal{position:fixed;inset:0;background:#07140fbd;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal.open{display:flex}.modalbox{width:min(540px,100%);position:relative}
+.modalhead{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:10px;font-size:13px}
+.bigcard{background:#fff;border-radius:20px;padding:24px;min-height:300px;box-shadow:0 20px 70px #0005;touch-action:pan-y}
+.bigcard .drug-name{font-size:27px;margin:23px 0 20px}.bigcard .qty{font-size:54px}.bigcard .particle{font-size:15px;padding:12px}
+.bigcard .pill,.bigcard .darkpill{font-size:13px;padding:7px 11px}.bigcard .meta{font-size:13px;margin-top:18px}
+.modalnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}.modalnav button{background:#fff;color:var(--forest);min-width:90px}.modalnav span{color:#fff;font-size:13px}
+.close{background:#ffffff24;color:#fff;padding:7px 12px}
+@media(max-width:540px){main{margin-top:14px}.panel{padding:13px}.cards{grid-template-columns:1fr}.bigcard{padding:19px}.bigcard .drug-name{font-size:23px}.bigcard .qty{font-size:46px}}
+</style>
+</head>
 <body>
-<header><h1>墨綠完美版助手 1.0</h1><p>MEDICATION REQUISITION ASSISTANT</p></header>
-<main class="wrap">
-<section class="panel no-print">
-<h2 class="section-title">① 選擇辨識模式</h2>
-<div class="mode-row"><button class="mode active" id="quickMode">⚡ 快速模式<small>照片辨識後快速整理，仍可檢查及修改</small></button><button class="mode" id="reviewMode">☑ 核對模式<small>先建立／編輯資料，確認後再產生卡片</small></button></div>
+<header><h1>墨綠完美版助手 2.0</h1><p>批次文字匯入・墨綠藥卡・放大調劑模式</p></header>
+<main>
+<section class="panel">
+<h2>批次匯入</h2>
+<div class="hint">將 ChatGPT 整理的 MEDCARD_V2 資料整段貼在下方。每列必須有 9 個欄位，以 | 分隔。</div>
+<textarea id="source" spellcheck="false" placeholder="MEDCARD_V2&#10;1|藥碼|藥品名稱|請領量|粒數|包裝|料位|批號|效期&#10;END"></textarea>
+<div class="actions"><button class="primary" id="importBtn">匯入並產生藥卡</button><button class="secondary" id="demoBtn">載入示範資料</button><button class="ghost" id="clearBtn">清空</button></div>
+<div id="status" class="status" role="status"></div>
 </section>
-<section class="panel no-print">
-<h2 class="section-title">② 上傳請領單</h2>
-<label class="upload">📷 選擇照片或拍攝<input id="photoInput" type="file" accept="image/*" capture="environment"></label>
-<img id="photoPreview" class="photo" alt="請領單照片預覽">
-<div class="toolbar" style="margin-top:10px"><button id="runOcr">開始 OCR 辨識</button><button class="secondary" id="clearPhoto">清除照片</button></div>
-<p class="hint">OCR 需要網路載入辨識引擎及繁體中文語言資料。建議透過 HTTPS 網址（例如 GitHub Pages）開啟，不要直接用 iPhone 的「檔案」預覽 HTML。辨識結果只作為草稿，請務必核對所有欄位。</p>
-<div id="ocrStatus" class="status" style="margin-top:8px">尚未辨識</div>
-<div id="ocrOutput" class="ocrtext hidden" style="margin-top:9px"></div>
-<div id="ocrWarning" class="notice hidden" style="margin-top:9px">目前 OCR 只提供文字辨識草稿，表格欄位仍需人工確認；不會自動將文字當成已核准的藥品資料。</div>
-</section>
-<section class="panel no-print" id="dataPanel">
-<h2 class="section-title">③ 藥品資料核對與編輯</h2>
-<div class="toolbar"><button id="addItem">＋ 新增藥品</button><button class="secondary" id="loadSample">載入示範資料（虛構）</button><button class="secondary" id="clearItems">清空資料</button></div>
-<div id="itemsEditor"></div>
-<div class="toolbar" style="margin-top:12px"><button id="renderCards">確認資料並產生卡片</button></div>
-<p class="hint">欄位可直接修改。藥碼、批號、效期及料位以文字保存，避免前導零遺失。</p>
-</section>
-<section class="panel preview-panel">
-<div class="toolbar no-print" style="justify-content:space-between;align-items:center"><h2 class="section-title" style="margin:0">④ 墨綠完美版卡片預覽</h2><div class="toolbar"><button class="secondary" id="copyData">複製資料</button><button id="printCards">列印／另存 PDF</button></div></div>
-<div id="cards" class="cards" style="margin-top:12px"><div class="empty" style="grid-column:1/-1">請先上傳照片或載入測試資料，再產生卡片。</div></div>
-</section>
-<footer>墨綠完美版助手 1.0 · 原始照片與資料請依院內資訊安全規範管理</footer>
+<div class="toolbar"><h2>藥卡清單</h2><span class="count" id="count">尚未匯入資料</span></div>
+<div id="cards" class="cards"><div class="empty">貼上資料後，按「匯入並產生藥卡」</div></div>
+<footer>資料只在目前瀏覽器頁面中處理，不會自動上傳。此工具不會替你判斷或修正藥品資料；請依院內核准流程確認來源與資料正確性。未經驗證的影像辨識結果不可直接作為調劑依據。</footer>
 </main>
+<div class="modal" id="modal" aria-modal="true" role="dialog">
+ <div class="modalbox">
+  <div class="modalhead"><span id="modalTitle">調劑檢視</span><button class="close" id="closeBtn">關閉 ✕</button></div>
+  <div class="bigcard" id="bigCard"></div>
+  <div class="modalnav"><button id="prevBtn">← 上一項</button><span id="position">1 / 1</span><button id="nextBtn">下一項 →</button></div>
+ </div>
+</div>
 <script>
-const $=id=>document.getElementById(id);let mode='quick',items=[],photoUrl='';
-const fields=[['code','藥碼'],['name','藥品名稱'],['qty','請領量'],['particles','粒數'],['pack','包裝'],['location','料位號'],['lot','批號'],['expiry','效期']];
-function setMode(m){mode=m;$('quickMode').classList.toggle('active',m==='quick');$('reviewMode').classList.toggle('active',m==='review');$('ocrWarning').classList.toggle('hidden',m==='quick'&&!$('ocrOutput').textContent)}$('quickMode').onclick=()=>setMode('quick');$('reviewMode').onclick=()=>setMode('review');
-$('photoInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(f);$('photoPreview').src=photoUrl;$('photoPreview').style.display='block';$('ocrStatus').textContent='照片已載入，尚未辨識';$('ocrStatus').className='status'});
-$('clearPhoto').onclick=()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl='';$('photoInput').value='';$('photoPreview').removeAttribute('src');$('photoPreview').style.display='none';$('ocrOutput').classList.add('hidden');$('ocrWarning').classList.add('hidden');$('ocrStatus').textContent='尚未辨識'};
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function addItem(data={}){items.push({id:crypto.randomUUID(),code:'',name:'',qty:'',particles:'0',pack:'',location:'',lot:'',expiry:'',...data});renderEditor()}
-function renderEditor(){const root=$('itemsEditor');if(!items.length){root.innerHTML='<div class="empty" style="margin-top:12px">尚未新增藥品。可以新增一筆，或載入測試資料。</div>';return}root.innerHTML=items.map((it,i)=>`<div class="item-edit" data-id="${it.id}"><div class="item-head"><strong>藥品項目 ${String(i+1).padStart(2,'0')}</strong><div class="item-actions"><button class="secondary" data-act="up">上移</button><button class="secondary" data-act="down">下移</button><button class="danger" data-act="del">刪除</button></div></div><div class="field-grid">${fields.map(([k,label])=>`<div class="field ${k==='name'?'wide':''}"><label>${label}</label><input data-field="${k}" value="${esc(it[k])}" ${['qty','particles','pack'].includes(k)?'inputmode="numeric"':''}></div>`).join('')}</div></div>`).join('');root.querySelectorAll('.item-edit').forEach(card=>{const id=card.dataset.id;card.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{const it=items.find(x=>x.id===id);it[inp.dataset.field]=inp.value}));card.querySelectorAll('button[data-act]').forEach(btn=>btn.onclick=()=>{const i=items.findIndex(x=>x.id===id),a=btn.dataset.act;if(a==='del')items.splice(i,1);if(a==='up'&&i>0)[items[i-1],items[i]]=[items[i],items[i-1]];if(a==='down'&&i<items.length-1)[items[i+1],items[i]]=[items[i],items[i+1]];renderEditor()})})}
-$('addItem').onclick=()=>addItem();$('clearItems').onclick=()=>{if(confirm('確定清空所有藥品資料？')){items=[];renderEditor();$('cards').innerHTML='<div class="empty" style="grid-column:1/-1">資料已清空。</div>'}};
-$('loadSample').onclick=()=>{items=[{code:'TEST-001',name:'測試藥品 A（虛構）',qty:'10',particles:'0',pack:'30',location:'TEST-A01',lot:'DEMO001',expiry:'1181231'},{code:'TEST-002',name:'測試藥品 B（虛構）',qty:'0',particles:'5',pack:'20',location:'TEST-B02',lot:'DEMO002',expiry:'1190630'},{code:'TEST-003',name:'測試藥品 C（虛構）',qty:'24',particles:'0',pack:'100',location:'TEST-C03',lot:'DEMO003',expiry:'1200331'}];renderEditor();renderCards()};
-function renderCards(){const root=$('cards');if(!items.length){root.innerHTML='<div class="empty" style="grid-column:1/-1">沒有可顯示的藥品資料。</div>';return}root.innerHTML=items.map((it,i)=>{const loose=Number(it.qty)===0&&Number(it.particles)>0;return `<article class="med-card ${loose?'loose':''}"><span class="code-pill">${String(i+1).padStart(2,'0')} | ${esc(it.code)}</span><div class="drug-name">${esc(it.name||'未填藥名')}</div><div class="qtybox"><div class="qtylabel">請領量</div><div class="qty">${esc(it.qty)}</div><div class="particles">粒數 ${esc(it.particles)}</div></div><div class="pills"><span class="dark-pill">包裝 ${esc(it.pack)}</span><span class="dark-pill">料位 ${esc(it.location)}</span></div><div class="meta">批號：${esc(it.lot)}<br>效期：${esc(it.expiry)}</div>${loose?'<div style="color:#a33d3d;font-size:11px;font-weight:750;margin-top:6px">零散請領，請核對</div>':''}</article>`}).join('')}
-$('renderCards').onclick=()=>{renderCards();$('cards').scrollIntoView({behavior:'smooth',block:'start'})};$('printCards').onclick=()=>window.print();$('copyData').onclick=async()=>{const txt=items.map((x,i)=>`${i+1}. ${x.code}｜${x.name}｜請領量 ${x.qty}｜粒數 ${x.particles}｜包裝 ${x.pack}｜料位 ${x.location}｜批號 ${x.lot}｜效期 ${x.expiry}`).join('\n');try{await navigator.clipboard.writeText(txt);$('copyData').textContent='已複製';setTimeout(()=>$('copyData').textContent='複製資料',1500)}catch(e){alert(txt)}};
-let ocrWorker=null,ocrBusy=false;
-function ocrProgress(m){if(!m)return;const pct=typeof m.progress==='number'?' '+Math.round(m.progress*100)+'%':'';$('ocrStatus').textContent=(m.status||'OCR 處理中')+pct;}
-async function getOcrWorker(){
-  if(ocrWorker)return ocrWorker;
-  if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=resolve;s.onerror=()=>reject(new Error('OCR 主程式下載失敗。請確認網路可連線至 cdn.jsdelivr.net，或改用 HTTPS 網址開啟本工具。'));document.head.appendChild(s);setTimeout(()=>reject(new Error('等待 OCR 主程式逾時。請重新整理頁面或檢查網路。')),25000)});}
-  if(!window.Tesseract)throw new Error('OCR 主程式未能啟動。');
-  ocrWorker=await Tesseract.createWorker('chi_tra+eng',1,{logger:ocrProgress,workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.0',langPath:'https://tessdata.projectnaptha.com/4.0.0'});
-  return ocrWorker;
+const $=id=>document.getElementById(id);
+let items=[],current=0;
+const fields=['序號','藥碼','藥品名稱','請領量','粒數','包裝','料位','批號','效期'];
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function parse(raw){
+ const lines=raw.replace(/^\uFEFF/,'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(lines[0]!=='MEDCARD_V2')throw Error('缺少開頭標記 MEDCARD_V2。');
+ if(lines[lines.length-1]!=='END')throw Error('缺少結尾標記 END。');
+ const rows=lines.slice(1,-1);if(!rows.length)throw Error('沒有可匯入的藥卡資料。');
+ if(rows.length>200)throw Error('單次最多匯入 200 列，請分批處理。');
+ return rows.map((line,i)=>{
+  const p=line.split('|');
+  if(p.length!==9)throw Error(`第 ${i+1} 列欄位數錯誤：應為 9 欄，實際為 ${p.length} 欄。`);
+  if(p.some(v=>v===''))throw Error(`第 ${i+1} 列有空白欄位，請補齊後再匯入。`);
+  return Object.fromEntries(fields.map((f,j)=>[f,p[j].trim()]));
+ });
 }
-$('runOcr').onclick=async()=>{
- const f=$('photoInput').files[0];if(!f){alert('請先上傳請領單照片。');return}if(ocrBusy)return;ocrBusy=true;$('runOcr').disabled=true;$('runOcr').textContent='辨識中…';$('ocrStatus').textContent='準備 OCR 引擎…';$('ocrStatus').className='status';$('ocrOutput').classList.remove('hidden');$('ocrOutput').textContent='正在載入繁體中文與英文辨識資源，首次使用可能需要較長時間…';$('ocrWarning').classList.remove('hidden');
- try{const worker=await getOcrWorker();$('ocrStatus').textContent='正在辨識照片…';const result=await worker.recognize(f);$('ocrOutput').textContent=result.data.text||'未辨識到文字';$('ocrStatus').textContent='文字辨識完成：請人工核對欄位';$('ocrStatus').className='status ok';}
- catch(err){$('ocrStatus').textContent='辨識未完成';$('ocrStatus').className='status bad';let detail='未知錯誤';try{detail=(err&&err.message)?err.message:(typeof err==='string'?err:JSON.stringify(err));}catch(e){detail=String(err);}if(!detail||detail==='{}'||detail==='undefined')detail=String(err);$('ocrOutput').textContent='錯誤詳情：'+detail+'\n\n請確認網路可連線至 jsDelivr 與 tessdata.projectnaptha.com，並使用 Safari 開啟 HTTPS 網址。若仍失敗，請截圖這段錯誤詳情。';if(ocrWorker){try{await ocrWorker.terminate()}catch(e){}ocrWorker=null;}}
- finally{ocrBusy=false;$('runOcr').disabled=false;$('runOcr').textContent='開始 OCR 辨識';}
-};
-renderEditor();
-</script></body></html>
+function cardHTML(d,index,big=false){
+ const zero=Number(d['請領量'])===0 && Number(d['粒數'])>0;
+ return `<div class="topline"><span class="pill">${escapeHTML(d['序號'])}　|　${escapeHTML(d['藥碼'])}</span>${zero?'<span class="zero-tag">零散請領</span>':''}</div>
+ <div class="drug-name">${escapeHTML(d['藥品名稱'])}</div>
+ <div class="metrics"><div class="qty ${zero?'zero':''}">${escapeHTML(d['請領量'])}<small> 請領量</small></div><div class="particle">${escapeHTML(d['粒數'])} 粒</div></div>
+ <div class="bottomline"><span class="darkpill">包裝｜${escapeHTML(d['包裝'])}</span><span class="darkpill">料位｜${escapeHTML(d['料位'])}</span></div>
+ <div class="meta"><span>批號：${escapeHTML(d['批號'])}</span><span>效期：${escapeHTML(d['效期'])}</span></div>`;
+}
+function render(){
+ $('count').textContent=items.length?`共 ${items.length} 項`:'尚未匯入資料';
+ if(!items.length){$('cards').innerHTML='<div class="empty">目前沒有藥卡資料</div>';return;}
+ $('cards').innerHTML=items.map((d,i)=>`<button class="drug-card ${i===current&&$('modal').classList.contains('open')?'active':''}" data-index="${i}" aria-label="開啟第 ${i+1} 項：${escapeHTML(d['藥品名稱'])}">${cardHTML(d,i)}</button>`).join('');
+ document.querySelectorAll('.drug-card').forEach(el=>el.addEventListener('click',()=>openModal(Number(el.dataset.index))));
+}
+function openModal(i){if(!items.length)return;current=i;updateModal();$('modal').classList.add('open');render();}
+function updateModal(){
+ $('bigCard').innerHTML=cardHTML(items[current],current,true);
+ $('position').textContent=`${current+1} / ${items.length}`;
+ $('modalTitle').textContent=`調劑檢視｜${items[current]['序號']}`;
+ $('prevBtn').disabled=current===0;$('nextBtn').disabled=current===items.length-1;
+ render();
+}
+function move(n){const next=current+n;if(next>=0&&next<items.length){current=next;updateModal();}}
+$('importBtn').addEventListener('click',()=>{
+ try{const parsed=parse($('source').value);items=parsed;current=0;render();$('status').className='status ok';$('status').textContent=`成功匯入 ${items.length} 項。點選任一藥卡可進入放大調劑模式。`;}
+ catch(e){$('status').className='status error';$('status').textContent='匯入失敗：'+e.message;}
+});
+$('clearBtn').addEventListener('click',()=>{$('source').value='';items=[];current=0;render();$('status').textContent='';$('status').className='status';});
+$('demoBtn').addEventListener('click',()=>{$('source').value='MEDCARD_V2\\n1|TEST-001|示範藥品 A 10 mg tab|3|30|10入/包|A01-02|LOT123|2027/06\\n2|TEST-002|示範藥品 B 5 mg cap|0|12|6入/包|B03-01|LOT456|2027/09\\nEND';$('status').className='status';$('status').textContent='已載入虛構示範資料；請按匯入按鈕產生藥卡。';});
+$('prevBtn').addEventListener('click',()=>move(-1));$('nextBtn').addEventListener('click',()=>move(1));
+$('closeBtn').addEventListener('click',()=>{$('modal').classList.remove('open');render();});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal')){$('modal').classList.remove('open');render();}});
+document.addEventListener('keydown',e=>{if(!$('modal').classList.contains('open'))return;if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key==='Escape'){$('modal').classList.remove('open');render();}});
+let touchX=null;
+$('bigCard').addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX;},{passive:true});
+$('bigCard').addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>55)move(dx<0?1:-1);touchX=null;},{passive:true});
+render();
+</script>
+</body>
+</html>

@@ -120,7 +120,28 @@ document.addEventListener('keydown',e=>{if(!$('modal').classList.contains('open'
 let touchX=null;
 $('bigCard').addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX;},{passive:true});
 $('bigCard').addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>55)move(dx<0?1:-1);touchX=null;},{passive:true});
+function decodeHashPayload(){
+ const hash=location.hash||'';
+ const match=hash.match(/(?:^#|&)data=([^&]+)/);
+ if(!match)return false;
+ try{
+  const bin=atob(decodeURIComponent(match[1]));
+  const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+  const raw=new TextDecoder('utf-8').decode(bytes);
+  $('source').value=raw;
+  const parsed=parse(raw);
+  items=parsed;current=0;render();
+  $('status').className='status ok';
+  $('status').textContent=`已從專屬網址載入 ${items.length} 項藥卡資料。`;
+  return true;
+ }catch(e){
+  $('status').className='status error';
+  $('status').textContent='網址資料讀取失敗：'+e.message;
+  return false;
+ }
+}
 render();
+decodeHashPayload();
 </script>
 </body>
 </html>
